@@ -1,7 +1,7 @@
-# PSO Episode I & II Plus — PS4 and Windows recompilation
+# Phantasy Star Online Episode I & II Plus — PS4 and PC port (static recompilation)
 
-A static recompilation of Phantasy Star Online Episode I & II Plus (GameCube, USA) that runs natively on a
-jailbroken PS4 or on Windows. The game's PowerPC code is translated to C at build time, and a runtime
+A native PS4 and PC port of Phantasy Star Online Episode I & II Plus (PSO, GameCube, USA), made by static
+recompilation. It runs on a jailbroken PS4 (GoldHEN homebrew) or on Windows. The game's PowerPC code is translated to C at build time, and a runtime
 written for this project replaces the GameCube's hardware: graphics, sound, controller, disc and memory
 card.
 
