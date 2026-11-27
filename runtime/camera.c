@@ -363,10 +363,54 @@ static void aim_update(u32 cam) {
     WRF32(cam + CAM_AT_RATE, 6.0f);
 }
 
+/* Keep the eye on the player's side of walls.  The game checks walls with a ray from the last
+ * eye to the new one (TCameraCtrl::resolve_anchor_obstruction), which suits its own camera, always
+ * trailing behind the player.  The free camera and the aim swing the eye sideways around the
+ * player: once a frame left the eye on a wall's surface, the next ray started there, missed, and
+ * the eye went through, filling the view with the back of the cliff.  So, with either on, the
+ * eye this controller asks for is also checked with a ray from the player's shoulders, the same
+ * collision query (csnVector, mask 2305) and the same placement on a hit (the hit point plus the
+ * push-out it gives, as TCameraCtrl::clamp_to_target_obstruction). */
+#define CSN_VECTOR 0x8007A5D8u
+/* the camera's own checks use 2305 (walls); 10400 is the game's line-of-sight test
+ * (is_target_obstructed), which also takes the props that block the view, like trees */
+#define CSN_CAMERA (2305u | 10400u)
+static void wall_check(PPCState *s, u32 cam) {
+    u32 pl = RD32(cam + CAM_ACTOR), sp = s->r[1], lr = s->lr, frame, a, b, hit, rec, mask = CSN_CAMERA;
+    float ex, ey, ez;
+    if (!pl || RD32(cam + CAM_STATE) != 1) return;
+    frame = (sp - 96) & ~15u;
+    WR32(frame, sp);
+    a = frame + 32;
+    b = frame + 48;
+    WRF32(a, RDF32(pl + OB_POS));
+    WRF32(a + 4, RDF32(pl + OB_POS + 4) + AIM_UP);
+    WRF32(a + 8, RDF32(pl + OB_POS + 8));
+    ex = RDF32(cam + CAM_POS);
+    ey = RDF32(cam + CAM_POS + 4);
+    ez = RDF32(cam + CAM_POS + 8);
+    WRF32(b, ex);
+    WRF32(b + 4, ey);
+    WRF32(b + 8, ez);
+    s->r[1] = frame;
+    s->r[3] = a;
+    s->r[4] = b;
+    s->r[5] = mask;
+    ppc_call(s, CSN_VECTOR);
+    hit = s->r[3];
+    s->r[1] = sp;
+    s->lr = lr;
+    if (!hit || !(rec = RD32(hit + 4))) return;
+    WRF32(cam + CAM_POS, RDF32(rec) + RDF32(rec + 12));
+    WRF32(cam + CAM_POS + 4, RDF32(rec + 4) + RDF32(rec + 16));
+    WRF32(cam + CAM_POS + 8, RDF32(rec + 8) + RDF32(rec + 20));
+}
+
 HLE_WRAP(run_task__13TCameraFollowFv) {
     u32 cam = ARG(0);
     CALL_ORIG(run_task__13TCameraFollowFv);
     aim_update(cam);
+    if (g_rt_freecam || g_aim_blend > 0) wall_check(s, cam);
 }
 
 static int axis(int v) { return v > 25 || v < -25 ? v : 0; } /* dead zone */
