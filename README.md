@@ -14,13 +14,15 @@ two Sony system files that you supply. [Building](#building) below walks through
   Windows.
 - **Widescreen**: the 3D view fills a 16:9 screen with a wider field of view, and the HUD keeps its shape,
   pinned to the screen edges. 4:3 and stretched are there too.
-- **Camera on the right stick**: turn and tilt the camera freely instead of using the C-stick.
-- **Over-the-shoulder aim** (hold R1): a close camera with a crosshair that locks onto enemies (red when
-  locked, orange when out of your weapon's reach). Aim with the sticks and switch targets with the d-pad.
+- **Free Camera**: a camera the original game never had. Swing it all the way around your character and
+  tilt it up or down with the right stick. It stays where you put it instead of snapping back behind you.
+- **Aim Mode** (hold R1): an over-the-shoulder camera with a crosshair, for picking targets yourself. It
+  locks onto enemies (red when locked, orange when they're out of your weapon's reach). Aim with the sticks,
+  and switch targets instantly with the d-pad.
 - **PlayStation button prompts** on the PS4, in place of the GameCube's (optional, see
   [below](#optional-playstation-button-prompts)).
 - **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble, the
-  right stick and R1. Changes apply at once and are saved.
+  Free Camera and Aim Mode. Changes apply at once and are saved.
 - **Rumble**, the game's **movies**, and **saves** kept as a memory-card file.
 - **Texture packs**: load replacement textures from a folder.
 - **Online**: the game's network code runs on real sockets, and `server=` points it at a server of your
@@ -200,18 +202,18 @@ they need to.
 | Options | Start |
 | L1 | Z |
 | L2 / R2 | L / R |
-| R1 | Over-the-shoulder aim (hold), or Z if aiming is turned off |
+| R1 | Aim Mode (hold), or Z if Aim Mode is turned off |
 | Left stick | Move |
-| Right stick | Camera (or the C-stick, if switched in the settings) |
-| D-pad | C-stick; while aiming, left / right switches target |
+| Right stick | Free Camera (or the C-stick, if Free Camera is turned off) |
+| D-pad | C-stick; in Aim Mode, left / right switches target |
 | L3 + R3 together | Settings menu |
 
 ### Windows
 
-Xbox-style controller: A, B, X, Y as labelled, Start, LB = Z, LT / RT = L / R, RB = aim, d-pad = C-stick,
-left stick moves, right stick is the camera, both sticks pressed = settings menu.
+Xbox-style controller: A, B, X, Y as labelled, Start, LB = Z, LT / RT = L / R, RB = Aim Mode, d-pad = C-stick,
+left stick moves, right stick = Free Camera, both sticks pressed = settings menu.
 
-Keyboard: arrows move, Z / X / C / V = A / B / X / Y, Enter = Start, Q = Z, A / S = L / R, E = aim,
+Keyboard: arrows move, Z / X / C / V = A / B / X / Y, Enter = Start, Q = Z, A / S = L / R, E = Aim Mode,
 I / J / K / L = C-stick, F1 = settings menu.
 
 Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
@@ -226,8 +228,8 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 | `hud` | (default), `stretch` | In `wide`: HUD keeps its shape, pinned to the screen edges; `stretch` stretches it |
 | `volume` | 0–100 | Volume |
 | `rumble` | `1`, `0` | Rumble |
-| `freecam` | `1`, `0` | Right stick is the camera (`1`) or the C-stick (`0`) |
-| `aim` | `1`, `0` | R1 aims (`1`) or is Z (`0`) |
+| `freecam` | `1`, `0` | Free Camera on the right stick (`1`), or the right stick is the C-stick (`0`) |
+| `aim` | `1`, `0` | Aim Mode on R1 (`1`), or R1 is Z (`0`) |
 | `buttons` | `ps` (default on PS4), `gc` | Which button art the prompts use |
 | `texture_pack` | folder | Load `<folder>/<hash>.tga` in place of the game's textures |
 | `server` | host or IP | Online: every name the game looks up goes here |
