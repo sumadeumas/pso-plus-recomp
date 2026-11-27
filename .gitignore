@@ -1,0 +1,20 @@
+# Game data and anything derived from it: never committed
+/Phantasy Star Online*/
+/disc/
+/gen/
+/textures/
+/save/
+
+# Sony's graphics modules (your own copies; see BUILDING.md)
+/ps4_modules/
+
+# Third-party trees fetched separately
+/toolchain/
+/pso-decomp/
+
+# Build output and local state
+/build/
+/psorecomp.cfg
+/psorecomp.window
+__pycache__/
+*.pyc
