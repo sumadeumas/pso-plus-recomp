@@ -103,10 +103,10 @@ Then close PowerShell and open a new one, so it finds what you just installed.
 ### Step 2: download this project
 
 ```powershell
-git clone https://github.com/sumadeumas/pso-recomp.git
+git clone https://github.com/sumadeumas/pso-plus-recomp.git
 ```
 ```powershell
-cd pso-recomp
+cd pso-plus-recomp
 ```
 
 ### Step 3: run setup
