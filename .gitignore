@@ -5,7 +5,7 @@
 /textures/
 /save/
 
-# Sony's graphics modules (your own copies; see BUILDING.md)
+# Sony's graphics modules (your own copies; see README.md)
 /ps4_modules/
 
 # Third-party trees fetched separately

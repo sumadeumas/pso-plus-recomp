@@ -16,7 +16,7 @@ What it does, in order:
 Then: python build_ps4.py  ->  build/ps4/pkg/IV0000-PSOR00001_00-PSORECOMP0000000.pkg
   or: python build.py      ->  build/host/psorecomp.exe   (Windows)
 
-See BUILDING.md for the long version.
+README.md, "Building", has the long version.
 """
 import argparse
 import hashlib
@@ -79,7 +79,7 @@ def check_programs(windows):
         sys.path.insert(0, ROOT)
         import build
         if not build.find_vcvars(required=False):
-            missing.append("Visual Studio's C++ tools (BUILDING.md has the command)")
+            missing.append("Visual Studio's C++ tools (README.md has the command)")
         if missing:
             fail("install these, open a new terminal, and run setup.py again:\n    " + "\n    ".join(missing))
         print("  all there")
@@ -202,7 +202,7 @@ def get_modules(src_dir):
                 shutil.copyfile(src, path)
         if not os.path.exists(path):
             fail("%s is missing. Put both .sprx files in one folder and run\n"
-                 '    python setup.py --modules "<that folder>"   (BUILDING.md says where they come from)' % name)
+                 '    python setup.py --modules "<that folder>"   (README.md says where they come from)' % name)
         if file_hash(path, "sha256") != digest:
             os.remove(path)
             fail("%s is not the 4.74 devkit build this needs (checksum differs); removed it" % name)

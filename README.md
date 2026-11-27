@@ -1,26 +1,198 @@
 # PSO Episode I & II Plus — PS4 and Windows recompilation
 
-Phantasy Star Online Episode I & II Plus (GameCube) running natively on a jailbroken PS4, or on Windows.
-It isn't an emulator: the game's PowerPC code is translated into C once, at build time, and compiled for
-the PS4's or the PC's processor. A small runtime written for this project stands in for the GameCube's
-hardware: graphics, sound, controller, disc and memory card.
+A static recompilation of Phantasy Star Online Episode I & II Plus (GameCube, USA) that runs natively on a
+jailbroken PS4 or on Windows. The game's PowerPC code is translated to C at build time, and a runtime
+written for this project replaces the GameCube's hardware: graphics, sound, controller, disc and memory
+card.
 
-**No game files are included.** You build it from your own copy of the game. The PS4 version also needs
-two Sony system files, which you supply too. The guide walks through everything:
+**No game files are included.** You build it from your own copy of the game; the PS4 version also needs
+two Sony system files that you supply. [Building](#building) below walks through it step by step.
 
-**→ [BUILDING.md](BUILDING.md): how to build it, step by step, in plain language.**
+## Features
 
-The short version (the build runs on Windows for both):
+- **Native PS4 and Windows builds** from the same source, at 1080p on the PS4 and any window size on
+  Windows.
+- **Widescreen**: the 3D view fills a 16:9 screen with a wider field of view, and the HUD keeps its shape,
+  pinned to the screen edges. 4:3 and stretched are there too.
+- **Camera on the right stick**: turn and tilt the camera freely instead of using the C-stick.
+- **Over-the-shoulder aim** (hold R1): a close camera with a crosshair that locks onto enemies (red when
+  locked, orange when out of your weapon's reach). Aim with the sticks and switch targets with the d-pad.
+- **PlayStation button prompts** on the PS4, in place of the GameCube's (optional, see
+  [below](#optional-playstation-button-prompts)).
+- **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble, the
+  right stick and R1. Changes apply at once and are saved.
+- **Rumble**, the game's **movies**, and **saves** kept as a memory-card file.
+- **Texture packs**: load replacement textures from a folder.
+- **Online**: the game's network code runs on real sockets, and `server=` points it at a server of your
+  choice (only tested against a local test server so far).
+- Windows: Xbox-style controllers and keyboard, resizable window, borderless fullscreen.
 
-    PS4:      python setup.py --disc "<your game>.iso" --modules "<folder with the two .sprx files>"
-              python build_ps4.py
-              then install build\ps4\pkg\IV0000-PSOR00001_00-PSORECOMP0000000.pkg with GoldHEN
+## Status
 
-    Windows:  python setup.py --disc "<your game>.iso" --windows
-              python build.py
-              build\host\psorecomp.exe disc
+Playable from boot through the game world, with sound and movies, at the game's own 30 frames a second.
+Tested most: menus, character creation, Pioneer 2, the Forest areas with combat, and the opening of
+Episode 2. Later areas and bosses are less tested.
 
-## Playing on the PS4
+Known gaps: the audio's reverb and chorus aren't mixed; a few rarely used GameCube graphics features
+(indirect textures, Z textures) aren't implemented; online play hasn't been tried against a real server.
+
+## Building
+
+You build on a Windows 10 or 11 PC, for the PS4, Windows or both. You type a few commands; the scripts do
+the rest and say exactly what's wrong if something is missing.
+
+### What you need
+
+- About 10 GB free.
+- Your copy of **Phantasy Star Online Episode I & II Plus, USA version** (game ID GPOE8P) as an `.iso`,
+  `.gcm` or `.ciso` file. Other regions and versions won't work; setup checks this.
+- For the PS4 version:
+  - a jailbroken PS4 running GoldHEN;
+  - two Sony graphics files, the 4.74 developer-firmware builds:
+    - `libScePigletv2VSH.sprx` (744,208 bytes)
+    - `libSceShaccVSH.sprx` (10,394,272 bytes)
+
+    The PS4's normal graphics driver can't compile shaders while a game runs, and this project needs it
+    to; the developer build can. RetroArch for PS4 ships exactly these two files in its `sce_module`
+    folder, so you can copy them from your RetroArch install. Setup checks them by checksum.
+
+**About pso-decomp:** to translate the game, the build needs to know where each of the game's roughly
+27,000 functions starts and what it's called. [pso-decomp](https://github.com/zeroz41/pso-decomp), a
+community decompilation of the game, has that list. Setup downloads it for you, and nothing else from the
+project is used, so you don't need to do anything with it.
+
+### Step 1: install the programs it uses
+
+Open **PowerShell** (Start menu → type "PowerShell") and paste these lines one at a time. If one says
+it's already installed, that's fine.
+
+Everyone:
+
+```powershell
+winget install --id Python.Python.3.12
+```
+```powershell
+winget install --id Git.Git
+```
+
+For the PS4 version (**7-Zip** unpacks the compiler; **.NET** runs the tool that makes the package):
+
+```powershell
+winget install --id 7zip.7zip
+```
+```powershell
+winget install --id Microsoft.DotNet.Runtime.8
+```
+
+For the Windows version (Microsoft's C compiler; a big download that takes a while):
+
+```powershell
+winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+Then close PowerShell and open a new one, so it finds what you just installed.
+
+### Step 2: download this project
+
+```powershell
+git clone https://github.com/sumadeumas/pso-recomp.git
+```
+```powershell
+cd pso-recomp
+```
+
+### Step 3: run setup
+
+For the PS4, put the two `.sprx` files together in any folder, then run this with your own paths in the
+quotes:
+
+```powershell
+python setup.py --disc "D:\Games\PSO Plus.iso" --modules "D:\PS4 files"
+```
+
+For Windows only:
+
+```powershell
+python setup.py --disc "D:\Games\PSO Plus.iso" --windows
+```
+
+Setup goes through six steps and prints each one:
+
+1. checks the programs from step 1 are there;
+2. downloads pso-decomp's function list;
+3. PS4: downloads the compilers, about 530 MB: LLVM 18.1.8 and the OpenOrbis PS4 toolchain v0.5.4. They go
+   in the project's `toolchain` folder; nothing is installed on your system;
+4. unpacks your game into `disc` and checks it's the right version;
+5. PS4: copies the Sony files into `ps4_modules` and checks them;
+6. translates the game into C (`gen`), which takes a few minutes.
+
+If something's missing or wrong, it stops and says what to do. Fix that and run the same command again;
+finished steps are skipped.
+
+### Step 4 (PS4): build and install
+
+```powershell
+python build_ps4.py
+```
+
+The first build takes a while; later ones only redo what changed. The result is
+`build\ps4\pkg\IV0000-PSOR00001_00-PSORECOMP0000000.pkg`, about 1.5 GB, since it holds the game data and
+the Sony files too.
+
+Copy it to the PS4 (USB stick, or GoldHEN's FTP server) and install it with GoldHEN's **Package
+Installer**. It appears on the home screen as "PSO Episode I & II Plus (recomp)". Saves, settings and the
+log go to `/data/psorecomp/` on the console; if something goes wrong, `log.txt` there is the first place
+to look.
+
+### Step 4 (Windows): build and play
+
+```powershell
+python build.py
+```
+```powershell
+build\host\psorecomp.exe disc
+```
+
+The first build takes a while. Saves go in `save\` and settings in `psorecomp.cfg`, next to where you
+start it.
+
+### Optional: PlayStation button prompts
+
+`tools/make_ps_buttons.py` redraws the game's GameCube button prompts as PlayStation buttons. It starts
+from the game's own button pictures, which have to be saved from the running game first:
+
+1. On the PS4, add the line `texdump=1` to `/data/psorecomp/psorecomp.cfg` (with an FTP client connected
+   to GoldHEN's FTP server). Start the game and go as far as the field with the HUD showing (Forest 1 is
+   plenty), opening the menu on the way. Every texture the game shows is saved to
+   `/data/psorecomp/textures/dump/`.
+2. Copy `CBE29DD1.tga`, `D66C0884.tga`, `CA75E765.tga` and `3439219D.tga` from there into the project's
+   `textures\dump` folder. Then remove the `texdump=1` line again: saving textures slows the game down.
+3. Run these, then install the new package:
+   ```powershell
+   python -m pip install numpy scipy pillow
+   ```
+   ```powershell
+   python tools\make_ps_buttons.py
+   ```
+   ```powershell
+   python build_ps4.py
+   ```
+
+`buttons=gc` in the settings file switches back to the GameCube art (`buttons=ps` shows the PlayStation
+art on Windows).
+
+### Updating
+
+```powershell
+git pull
+```
+
+Then run `python build_ps4.py` or `python build.py` again. Both re-translate the game by themselves when
+they need to.
+
+## Controls
+
+### PS4
 
 | PS4 pad | Does |
 |---|---|
@@ -30,33 +202,23 @@ The short version (the build runs on Windows for both):
 | L2 / R2 | L / R |
 | R1 | Over-the-shoulder aim (hold), or Z if aiming is turned off |
 | Left stick | Move |
-| Right stick | Turn the camera (or the C-stick, if switched in the settings) |
-| D-pad | The C-stick; while aiming, left / right switches target |
+| Right stick | Camera (or the C-stick, if switched in the settings) |
+| D-pad | C-stick; while aiming, left / right switches target |
 | L3 + R3 together | Settings menu |
 
-The settings menu changes screen shape (4:3, widescreen, stretched), HUD shape, volume, rumble, the
-right stick and R1. Button prompts show PlayStation buttons if the optional button art was made (see
-BUILDING.md); otherwise the GameCube ones.
+### Windows
 
-Saves, settings and the log are in `/data/psorecomp/` on the console: `save/`, `psorecomp.cfg` and
-`log.txt`.
-
-## Playing on Windows
-
-An Xbox-style controller works out of the box: A, B, X, Y as labelled, Start, LB = Z, LT / RT = L / R,
-RB = aim, d-pad = C-stick, left stick moves, right stick turns the camera, both sticks pressed = settings
-menu. Rumble works.
+Xbox-style controller: A, B, X, Y as labelled, Start, LB = Z, LT / RT = L / R, RB = aim, d-pad = C-stick,
+left stick moves, right stick is the camera, both sticks pressed = settings menu.
 
 Keyboard: arrows move, Z / X / C / V = A / B / X / Y, Enter = Start, Q = Z, A / S = L / R, E = aim,
 I / J / K / L = C-stick, F1 = settings menu.
 
-Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape. The window can be resized freely and
-the game renders at the window's resolution. Saves go to `save\`, settings to `psorecomp.cfg`, both next
-to where you start it.
+Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 
 ## Settings file
 
-`psorecomp.cfg` holds one `key=value` per line. The menu writes most of them for you.
+`psorecomp.cfg` holds one `key=value` per line. The settings menu writes most of them for you.
 
 | Key | Values | Effect |
 |---|---|---|
@@ -64,7 +226,7 @@ to where you start it.
 | `hud` | (default), `stretch` | In `wide`: HUD keeps its shape, pinned to the screen edges; `stretch` stretches it |
 | `volume` | 0–100 | Volume |
 | `rumble` | `1`, `0` | Rumble |
-| `freecam` | `1`, `0` | Right stick turns the camera (`1`) or is the C-stick (`0`) |
+| `freecam` | `1`, `0` | Right stick is the camera (`1`) or the C-stick (`0`) |
 | `aim` | `1`, `0` | R1 aims (`1`) or is Z (`0`) |
 | `buttons` | `ps` (default on PS4), `gc` | Which button art the prompts use |
 | `texture_pack` | folder | Load `<folder>/<hash>.tga` in place of the game's textures |
@@ -74,34 +236,22 @@ to where you start it.
 | `size` | `WIDTHxHEIGHT` | Windows: first window size, e.g. `1280x720` |
 | `monitor` | name or number | Windows: which monitor the window opens on (after you move it, it remembers) |
 
-## Status
-
-Playable from boot through the game world, with sound and movies, at the game's own 30 frames a second.
-Tested most: menus, character creation, Pioneer 2, the Forest areas with combat, and the opening of
-Episode 2. Later areas and bosses are less tested.
-
-Known gaps: the audio's reverb and chorus aren't mixed; a few rarely used GameCube graphics features
-(indirect textures, Z textures) aren't implemented; online play has only been tested against a local test
-server.
-
 ## How it works
 
-- `tools/recomp.py` turns each function in the game's executable (`PsoV3.dol`) into one C function. Where
-  functions start and what they're called comes from [pso-decomp](https://github.com/zeroz41/pso-decomp),
-  a full decompilation of the game; `setup.py` fetches only its function list.
-- Game memory is a 4 GiB block; a GameCube address is an offset into it. Data stays big-endian, as on the
-  GameCube.
+- `tools/recomp.py` turns each function in the game's executable (`PsoV3.dol`) into one C function, using
+  pso-decomp's function list for where functions start and what they're called.
+- Game memory is a 4 GiB block; a GameCube address is an offset into it. Data stays big-endian.
 - The game's code and most of the GameCube SDK are translated as they are. The SDK libraries that talk
   to hardware (`ai ar card dsp dvd exi gx pad si vi`) are never translated: each of their functions is
   either written natively in `runtime/` (`HLE_FUNC(Name)`) or a stub that reports the call.
 - Graphics go to OpenGL ES (Sony's Piglet driver on the PS4). Each GameCube colour-combiner setup becomes a
-  shader made at run time, which is why the PS4 needs the devkit Piglet with its shader compiler.
+  shader made at run time, which is why the PS4 needs the developer Piglet with its shader compiler.
 - `runtime/platform_ps4.c` is the PS4 side (display, pad, audio, threads); `runtime/platform_win32.c` and
   `platform_win32_gl.c` are the Windows side.
 
 | Path | What |
 |---|---|
-| `setup.py` | Gets everything the build needs (see BUILDING.md) |
+| `setup.py` | Gets everything the build needs |
 | `build_ps4.py` | Builds the PS4 package |
 | `build.py` | Builds the Windows version; translates the game's code into C (`gen/`) for both |
 | `tools/extract_disc.py` | Unpacks an ISO, GCM or CISO image |
