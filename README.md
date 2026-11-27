@@ -267,3 +267,18 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 | `tools/make_ps_buttons.py` | Draws PlayStation buttons over the game's button textures |
 | `runtime/` | The runtime: `hle_*.c` stand in for the SDK, `gx_*.c` are the renderer |
 | `ps4_loader/` | The PS4 launcher (`eboot.bin`), which loads the game module |
+
+## Credits
+
+- **[pso-decomp](https://github.com/zeroz41/pso-decomp)** by zeroz41 and all pso-decomp contributors
+  (MIT). This project wouldn't exist without it: its complete map of the game's functions is what the
+  recompiler is built on, and its decompiled source is how the runtime's fixes and features find their way
+  around the game.
+- **[OpenOrbis PS4 Toolchain](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain)**: PS4 libraries,
+  signing and packaging.
+- **[LLVM](https://llvm.org)**: the compiler for the PS4 build.
+- **[PL_MPEG](https://github.com/phoboslab/pl_mpeg)** by Dominic Szablewski (MIT): plays the game's movies.
+- **flatz**: the patches that let Piglet use its shader compiler.
+- **[RetroArch](https://github.com/libretro/RetroArch)**'s PS4 port, which showed how to run OpenGL with
+  run-time shaders on the PS4.
+- **GoldHEN**, which makes running homebrew on the PS4 possible.
