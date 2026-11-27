@@ -14,7 +14,7 @@ two Sony system files that you supply. [Building](#building) below walks through
   Windows.
 - **Widescreen**: the 3D view fills a 16:9 screen with a wider field of view, and the HUD keeps its shape,
   pinned to the screen edges. 4:3 and stretched are there too.
-- **Free Camera**: a camera the original game never had. Swing it all the way around your character and
+- **Free Camera**: a camera the original game never had. Controls like a modern game: Swing it all the way around your character and
   tilt it up or down with the right stick. It stays where you put it instead of snapping back behind you.
 - **Aim Mode** (hold R1): an over-the-shoulder camera with a crosshair, for picking targets yourself. It
   locks onto enemies (red when locked, orange when they're out of your weapon's reach). Aim with the sticks,
