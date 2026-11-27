@@ -1716,5 +1716,19 @@ void gxr_copy_tex(const GxState *st, u32 dest, int src[4], int dw, int dh, int c
             PF_END(PF_COPY);
         }
     }
-    if (clear) clear_efb(clear_color);
+    if (clear && src[0] <= 0 && src[1] <= 0 && src[2] >= (st->efb_w ? st->efb_w : 640) &&
+        src[3] >= (st->efb_h ? st->efb_h : 480)) {
+        clear_efb(clear_color); /* the whole picture: clear the whole window, as before */
+    } else if (clear) {
+        /* a GX copy clears only the rectangle it copied, not the whole picture (the character
+         * select screen copies just its description text for the fade; a full clear blacked
+         * out everything else for those frames) */
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(r[0], r[1], r[2], r[3]);
+        glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        glDepthMask(GL_TRUE);
+        glClearColor(clear_color[0], clear_color[1], clear_color[2], clear_color[3]);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        state_dirty();
+    }
 }
