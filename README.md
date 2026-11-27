@@ -35,8 +35,14 @@ Playable from boot through the game world, with sound and movies, at the game's 
 Tested most: menus, character creation, Pioneer 2, the Forest areas with combat, and the opening of
 Episode 2. Later areas and bosses are less tested.
 
-Known gaps: the audio's reverb and chorus aren't mixed; a few rarely used GameCube graphics features
-(indirect textures, Z textures) aren't implemented; online play hasn't been tried against a real server.
+Known issues:
+
+- **Widescreen with the original HUD proportions** shows some graphical glitches. Assets like the menus
+  were never meant to be drawn that way, so parts of them can end up misplaced or overlapping. Setting
+  the HUD to stretched (in the settings menu, or `hud=stretch`) avoids them.
+- The audio's reverb and chorus aren't mixed.
+- A few rarely used GameCube graphics features (indirect textures, Z textures) aren't implemented.
+- Online play hasn't been tried against a real server.
 
 ## Building
 
