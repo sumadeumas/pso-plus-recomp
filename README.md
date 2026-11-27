@@ -21,7 +21,7 @@ two Sony system files that you supply. [Building](#building) below walks through
   and switch targets instantly with the d-pad.
 - **PlayStation button prompts** on the PS4, in place of the GameCube's (optional, see
   [below](#optional-playstation-button-prompts)).
-- **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble, the
+- **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble,
   Free Camera and Aim Mode. Changes apply at once and are saved.
 - **Rumble**, the game's **movies**, and **saves** kept as a memory-card file.
 - **Texture packs**: load replacement textures from a folder.
