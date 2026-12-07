@@ -23,9 +23,8 @@ two Sony system files that you supply. [Building](#building) below walks through
   [below](#optional-playstation-button-prompts)).
 - **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble,
   Free Camera and Aim Mode. Changes apply at once and are saved.
-- **Rumble**, the game's **movies** (the intro and endings), and **saving**. There's no memory card,
-  so your saves go in one file that stands in for it: `/data/psorecomp/save/card_a.psomc` on PS4,
-  `save/card_a.psomc` on Windows.
+- **Less pop-in**: the map and props are drawn twice as far as in the original game (`drawdist`, see
+  [Settings file](#settings-file)).
 - **Texture packs**: load replacement textures from a folder.
 - **Online**: the game's network code runs on real sockets, and `server=` points it at a server of your
   choice (only tested against a local test server so far).
