@@ -72,6 +72,26 @@ the rest and say exactly what's wrong if something is missing.
 community decompilation of the game, has that list. Setup downloads it for you, and nothing else from the
 project is used, so you don't need to do anything with it.
 
+### Or: let a window do it
+
+If you'd rather click than type, `pso_builder_gui.py` (by
+[CaptainTuckerRvB](https://github.com/CaptainTuckerRvB)) does steps 1 to 4 from a window and shows the
+output as it goes:
+
+1. Install Python (the first command in step 1).
+2. Download [`pso_builder_gui.py`](https://github.com/sumadeumas/pso-plus-recomp/blob/main/pso_builder_gui.py)
+   (the download button on that page) into the folder you want the project in, and double-click it, or run
+   `python pso_builder_gui.py` there.
+3. Any program it shows as missing has an **Install** button. Close and reopen the window after installing,
+   so it finds them.
+4. Pick PS4, Windows or both, your game image and (for the PS4) the folder with the two `.sprx` files, then
+   press **Run Full Auto-Build**. It downloads the project into `pso-plus-recomp` next to it (or updates it),
+   runs setup and the build, and checks the result is there.
+
+It also has a button for the [PlayStation button prompts](#optional-playstation-button-prompts), once the
+four textures are in `textures\dump`. If you already have the project, running the copy inside it builds
+that copy.
+
 ### Step 1: install the programs it uses
 
 Open **PowerShell** (Start menu → type "PowerShell") and paste these lines one at a time. If one says
@@ -264,6 +284,7 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 | Path | What |
 |---|---|
 | `setup.py` | Gets everything the build needs |
+| `pso_builder_gui.py` | The builder window: runs the steps above for you |
 | `build_ps4.py` | Builds the PS4 package |
 | `build.py` | Builds the Windows version; translates the game's code into C (`gen/`) for both |
 | `tools/extract_disc.py` | Unpacks an ISO, GCM or CISO image |
@@ -286,3 +307,4 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 - **[RetroArch](https://github.com/libretro/RetroArch)**'s PS4 port, which showed how to run OpenGL with
   run-time shaders on the PS4.
 - **GoldHEN**, which makes running homebrew on the PS4 possible.
+- **[CaptainTuckerRvB](https://github.com/CaptainTuckerRvB)**: the builder window (`pso_builder_gui.py`).
