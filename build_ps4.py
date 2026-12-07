@@ -27,7 +27,7 @@ OO = os.path.join(ROOT, "toolchain", "OpenOrbis", "PS4Toolchain")
 OOBIN = os.path.join(OO, "bin", "windows")
 SAMPLE = os.path.join(OO, "samples", "hello_world")
 
-TITLE = "PSO Episode I & II Plus (recomp)"
+TITLE = "PSO Episode I & II Plus"
 TITLE_ID = "PSOR00001"
 CONTENT_ID = "IV0000-%s_00-PSORECOMP0000000" % TITLE_ID
 VERSION = "1.00"
@@ -58,6 +58,34 @@ def run(cmd, **kw):
         print(" ".join(cmd[:3]), "...\n", p.stdout, p.stderr)
         sys.exit(1)
     return p.stdout
+
+
+def write_icon(out):
+    """The home screen icon: the game's own memory card icon for character saves (vms_icon2.tp,
+    32x32 RGB5A3 in 4x4 tiles), from the user's disc, scaled to 512x512 without smoothing."""
+    import struct
+    import zlib
+    raw = open(os.path.join(ROOT, "disc", "files", "vms_icon2.tp"), "rb").read()
+    px = [[(0, 0, 0)] * 32 for _ in range(32)]
+    i = 0
+    for ty in range(0, 32, 4):
+        for tx in range(0, 32, 4):
+            for y in range(4):
+                for x in range(4):
+                    v = raw[i] << 8 | raw[i + 1]
+                    i += 2
+                    if v & 0x8000:
+                        r, g, b, a = (v >> 10 & 31) * 255 // 31, (v >> 5 & 31) * 255 // 31, (v & 31) * 255 // 31, 255
+                    else:
+                        r, g, b, a = (v >> 8 & 15) * 17, (v >> 4 & 15) * 17, (v & 15) * 17, (v >> 12 & 7) * 255 // 7
+                    px[ty + y][tx + x] = (r * a // 255, g * a // 255, b * a // 255)  # over black
+    rows = b"".join(b"\0" + b"".join(bytes(px[y // 16][x // 16]) for x in range(512)) for y in range(512))
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    with open(out, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 512, 512, 8, 2, 0, 0, 0)) +
+                chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
 
 
 def main():
@@ -136,7 +164,7 @@ def main():
             sys.exit("ps4_modules/%s is missing or is not the 4.74 devkit build" % name)
 
     shutil.copy(os.path.join(SAMPLE, "sce_sys", "about", "right.sprx"), os.path.join(PKG, "sce_sys", "about"))
-    shutil.copy(os.path.join(SAMPLE, "sce_sys", "icon0.png"), os.path.join(PKG, "sce_sys"))
+    write_icon(os.path.join(PKG, "sce_sys", "icon0.png"))
     for m in glob.glob(os.path.join(SAMPLE, "sce_module", "*.prx")):
         shutil.copy(m, os.path.join(PKG, "sce_module"))
 

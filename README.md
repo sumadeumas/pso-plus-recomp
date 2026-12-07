@@ -40,6 +40,8 @@ Known issues:
 - **Widescreen with the original HUD proportions** shows some graphical glitches. Assets like the menus
   were never meant to be drawn that way, so parts of them can end up misplaced or overlapping. Setting
   the HUD to stretched (in the settings menu, or `hud=stretch`) avoids them.
+- Water ripples and splashes can sometimes show as black and white stripes. It hasn't been tracked
+  down yet; restarting the game has cleared it so far.
 - The audio's reverb and chorus aren't mixed.
 - A few rarely used GameCube graphics features (indirect textures, Z textures) aren't implemented.
 - Online play hasn't been tried against a real server.
@@ -148,7 +150,7 @@ The first build takes a while; later ones only redo what changed. The result is
 the Sony files too.
 
 Copy it to the PS4 (USB stick, or GoldHEN's FTP server) and install it with GoldHEN's **Package
-Installer**. It appears on the home screen as "PSO Episode I & II Plus (recomp)". Saves, settings and the
+Installer**. It appears on the home screen as "PSO Episode I & II Plus". Saves, settings and the
 log go to `/data/psorecomp/` on the console; if something goes wrong, `log.txt` there is the first place
 to look.
 

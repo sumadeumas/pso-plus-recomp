@@ -169,7 +169,7 @@ static DWORD WINAPI window_main(void *arg) {
         }
         fclose(f);
     }
-    g_wnd = CreateWindowA("psorecomp", "PSO Episode I & II Plus (recomp)", WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy,
+    g_wnd = CreateWindowA("psorecomp", "PSO Episode I & II Plus", WS_OVERLAPPEDWINDOW | WS_VISIBLE, wx, wy,
                           r.right - r.left, r.bottom - r.top, NULL, NULL, wc.hInstance, NULL);
     g_w = g_want_w;
     g_h = g_want_h;
