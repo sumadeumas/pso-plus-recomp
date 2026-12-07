@@ -49,8 +49,13 @@ Known issues:
 
 ## Building
 
-You build on a Windows 10 or 11 PC, for the PS4, Windows or both. You type a few commands; the scripts do
-the rest and say exactly what's wrong if something is missing.
+You build on a Windows 10 or 11 PC, for the PS4, Windows or both, in one of two ways:
+
+- [**Method 1: the builder script**](#method-1-the-builder-script), which installs what the build needs and
+  runs every step for you;
+- [**Method 2: by hand**](#method-2-by-hand), a few commands in PowerShell.
+
+Either way, the scripts say exactly what's wrong if something is missing.
 
 ### What you need
 
@@ -72,27 +77,31 @@ the rest and say exactly what's wrong if something is missing.
 community decompilation of the game, has that list. Setup downloads it for you, and nothing else from the
 project is used, so you don't need to do anything with it.
 
-### Or: let a window do it
+### Method 1: the builder script
 
-If you'd rather click than type, `pso_builder_gui.py` (by
-[CaptainTuckerRvB](https://github.com/CaptainTuckerRvB)) does steps 1 to 4 from a window and shows the
-output as it goes:
+`pso_builder_gui.py`, by [CaptainTuckerRvB](https://github.com/CaptainTuckerRvB), runs the steps of
+method 2 for you and shows their output.
 
-1. Install Python (the first command in step 1).
+1. Install Python. In PowerShell:
+   ```powershell
+   winget install --id Python.Python.3.12
+   ```
 2. Download [`pso_builder_gui.py`](https://github.com/sumadeumas/pso-plus-recomp/blob/main/pso_builder_gui.py)
-   (the download button on that page) into the folder you want the project in, and double-click it, or run
-   `python pso_builder_gui.py` there.
-3. Any program it shows as missing has an **Install** button. Close and reopen the window after installing,
-   so it finds them.
-4. Pick PS4, Windows or both, your game image and (for the PS4) the folder with the two `.sprx` files, then
-   press **Run Full Auto-Build**. It downloads the project into `pso-plus-recomp` next to it (or updates it),
-   runs setup and the build, and checks the result is there.
+   (the download button on that page) into the folder you want the project in, and double-click it.
+3. It lists the programs the build needs. Install any marked missing with its **Install** button, then close
+   the builder script and start it again so it finds them.
+4. Choose PS4, Windows or both, your game image, and for the PS4 the folder with the two `.sprx` files.
+5. Press **Run Full Auto-Build**. It downloads the project into a `pso-plus-recomp` folder next to the
+   script, runs setup and the build, and checks the result is there. Then install the package or start the
+   game as in [step 4 of method 2](#step-4-ps4-build-and-install).
 
-It also has a button for the [PlayStation button prompts](#optional-playstation-button-prompts), once the
-four textures are in `textures\dump`. If you already have the project, running the copy inside it builds
-that copy.
+To update later, press **Run Full Auto-Build** again. It also has a button for the
+[PlayStation button prompts](#optional-playstation-button-prompts), once the four textures are in the
+project's `textures\dump` folder.
 
-### Step 1: install the programs it uses
+### Method 2: by hand
+
+#### Step 1: install the programs it uses
 
 Open **PowerShell** (Start menu → type "PowerShell") and paste these lines one at a time. If one says
 it's already installed, that's fine.
@@ -123,7 +132,7 @@ winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--quiet -
 
 Then close PowerShell and open a new one, so it finds what you just installed.
 
-### Step 2: download this project
+#### Step 2: download this project
 
 ```powershell
 git clone https://github.com/sumadeumas/pso-plus-recomp.git
@@ -132,7 +141,7 @@ git clone https://github.com/sumadeumas/pso-plus-recomp.git
 cd pso-plus-recomp
 ```
 
-### Step 3: run setup
+#### Step 3: run setup
 
 For the PS4, put the two `.sprx` files together in any folder, then run this with your own paths in the
 quotes:
@@ -160,7 +169,7 @@ Setup goes through six steps and prints each one:
 If something's missing or wrong, it stops and says what to do. Fix that and run the same command again;
 finished steps are skipped.
 
-### Step 4 (PS4): build and install
+#### Step 4 (PS4): build and install
 
 ```powershell
 python build_ps4.py
@@ -175,7 +184,7 @@ Installer**. It appears on the home screen as "PSO Episode I & II Plus". Saves, 
 log go to `/data/psorecomp/` on the console; if something goes wrong, `log.txt` there is the first place
 to look.
 
-### Step 4 (Windows): build and play
+#### Step 4 (Windows): build and play
 
 ```powershell
 python build.py
@@ -284,7 +293,7 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 | Path | What |
 |---|---|
 | `setup.py` | Gets everything the build needs |
-| `pso_builder_gui.py` | The builder window: runs the steps above for you |
+| `pso_builder_gui.py` | The builder script (method 1 of [Building](#building)) |
 | `build_ps4.py` | Builds the PS4 package |
 | `build.py` | Builds the Windows version; translates the game's code into C (`gen/`) for both |
 | `tools/extract_disc.py` | Unpacks an ISO, GCM or CISO image |
@@ -307,4 +316,4 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 - **[RetroArch](https://github.com/libretro/RetroArch)**'s PS4 port, which showed how to run OpenGL with
   run-time shaders on the PS4.
 - **GoldHEN**, which makes running homebrew on the PS4 possible.
-- **[CaptainTuckerRvB](https://github.com/CaptainTuckerRvB)**: the builder window (`pso_builder_gui.py`).
+- **[CaptainTuckerRvB](https://github.com/CaptainTuckerRvB)**: the builder script (`pso_builder_gui.py`).

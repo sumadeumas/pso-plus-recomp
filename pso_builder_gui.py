@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A window for building the PS4 and Windows versions: installs the programs, clones or updates the
+"""Builder script for the PS4 and Windows versions: installs the programs, clones or updates the
 project, and runs setup.py, build_ps4.py and build.py for you, showing their output.
 
   python pso_builder_gui.py
