@@ -23,7 +23,9 @@ two Sony system files that you supply. [Building](#building) below walks through
   [below](#optional-playstation-button-prompts)).
 - **In-game settings menu** (L3 + R3, or F1 on Windows): screen shape, HUD shape, volume, rumble,
   Free Camera and Aim Mode. Changes apply at once and are saved.
-- **Rumble**, the game's **movies**, and **saves** kept as a memory-card file.
+- **Rumble**, the game's **movies** (the intro and endings), and **saving**. There's no memory card,
+  so your saves go in one file that stands in for it: `/data/psorecomp/save/card_a.psomc` on PS4,
+  `save/card_a.psomc` on Windows.
 - **Texture packs**: load replacement textures from a folder.
 - **Online**: the game's network code runs on real sockets, and `server=` points it at a server of your
   choice (only tested against a local test server so far).
@@ -238,6 +240,7 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 | `rumble` | `1`, `0` | Rumble |
 | `freecam` | `1`, `0` | Free Camera on the right stick (`1`), or the right stick is the C-stick (`0`) |
 | `aim` | `1`, `0` | Aim Mode on R1 (`1`), or R1 is Z (`0`) |
+| `drawdist` | 1–8 (default 2) | How far the map and props are drawn, as a multiple of the original game's distance (`1`) |
 | `buttons` | `ps` (default on PS4), `gc` | Which button art the prompts use |
 | `texture_pack` | folder | Load `<folder>/<hash>.tga` in place of the game's textures |
 | `server` | host or IP | Online: every name the game looks up goes here |

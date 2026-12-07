@@ -441,3 +441,47 @@ HLE_WRAP(calc_follow_position__13TCameraFollowFv) {
     CALL_ORIG(calc_follow_position__13TCameraFollowFv);
     WRF32(cam + CAM_EYE_Y, eye_y);
 }
+
+/* ---- draw distance --------------------------------------------------------------------------
+ * The map is drawn in sections, and three functions decide each frame which ones are on:
+ * TScene::cull_sections (the usual one), update_room_visibility_from_camera and
+ * update_records_in_range (other area kinds).  All three drop a section farther from the camera
+ * than the area's radius (scene_material_root->radius, about 800 in the Forest), and
+ * cull_sections also drops props more than 680 in front of the camera (600 plus 80).  That is
+ * the pop-in.  "drawdist=<n>" in psorecomp.cfg multiplies both for the length of those calls
+ * (default 2; 1 is the original game).  The camera's own far plane is well beyond either, and
+ * fog still covers the distance the way it did. */
+#define SCENE_ROOT_R13 (-17972)  /* scene_material_root */
+#define CULL_NEAR_R2 (-14084)    /* the 600.0f constant cull_sections reads */
+#define ROOT_RADIUS 12
+
+static float draw_dist(void) {
+    static float k = -1.0f;
+    const char *v;
+    if (k < 0.0f) {
+        k = 2.0f;
+        if ((v = rt_config("drawdist")) != NULL) k = (float)atof(v);
+        if (k < 1.0f) k = 1.0f;
+        if (k > 8.0f) k = 8.0f;
+    }
+    return k;
+}
+
+/* run the game's function with the area radius (and, if near is set, the prop distance) scaled */
+static void with_far(PPCState *s, void (*orig)(PPCState *), int near) {
+    u32 root = RD32(s->r[13] + (u32)SCENE_ROOT_R13), c = s->r[2] + (u32)CULL_NEAR_R2;
+    float k = draw_dist(), r, n = 0;
+    if (k <= 1.0f || !root) { orig(s); return; }
+    r = RDF32(root + ROOT_RADIUS);
+    WRF32(root + ROOT_RADIUS, r * k);
+    if (near) { n = RDF32(c); WRF32(c, n * k); }
+    orig(s);
+    WRF32(root + ROOT_RADIUS, r);
+    if (near) WRF32(c, n);
+}
+static void orig_cull(PPCState *s) { CALL_ORIG(cull_sections__6TSceneFv); }
+static void orig_rooms(PPCState *s) { CALL_ORIG(update_room_visibility_from_camera__6TSceneFv); }
+static void orig_records(PPCState *s) { CALL_ORIG(update_records_in_range__6TSceneFv); }
+HLE_WRAP(cull_sections__6TSceneFv) { with_far(s, orig_cull, 1); }
+HLE_WRAP(update_room_visibility_from_camera__6TSceneFv) { with_far(s, orig_rooms, 0); }
+HLE_WRAP(update_records_in_range__6TSceneFv) { with_far(s, orig_records, 0); }
