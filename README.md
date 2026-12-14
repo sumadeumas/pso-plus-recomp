@@ -320,5 +320,4 @@ Window: F11 or Alt+Enter fullscreen, F9 HUD shape, F10 screen shape.
 
 ## License
 
-MIT: see [LICENSE](LICENSE). It covers this project's own code; the builder script, the bundled
-PL_MPEG and the game itself are not covered (the LICENSE file says how).
+MIT: see [LICENSE](LICENSE).

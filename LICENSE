@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-Not covered by this license:
-
-- pso_builder_gui.py, written by CaptainTuckerRvB, who keeps the rights to it.
-- third_party/pl_mpeg, which carries its own (MIT) license.
-- Phantasy Star Online and its files. None of them are in this repository; the
-  build reads them from your own copy of the game, and this license gives no
-  rights to them.
